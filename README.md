@@ -1,37 +1,57 @@
 # Budget Manager CLI
 
-A simple command-line budget manager built in Python.
+A command-line personal budget manager built in Python.
 
 ## Features
 
-- Add income
-- Add expenses
-- View all expenses
-- View all income
-- View total balance
-- Input validation for numeric values
-- Formatted currency output
+- Record income and expenses
+- Accumulate amounts by transaction name
+- View income and expense summaries
+- Calculate the remaining balance
+- Validate numeric and non-negative inputs
+- Display formatted currency values
+- Export transactions to a text file
 
-## Updates
+## Version 1.1 - Refactoring
 
- - Add accumulation
- - Validation
- - Save-to-file
+- Extracted reusable functions for menu display,
+  input validation, transaction recording,
+  and transaction display.
+- Eliminated duplicated logic.
+- Centralized exception handling.
+- Improved code readability and maintainability.
+- Performed manual regression testing.
 
 ## How to Run
 
-Make sure Python is installed.
+Make sure Python 3 is installed.
 
 Run:
 
-python budget_manager_.py
+    python budge_manager.py
 
-## Purpose
+On Windows, alternatively:
 
-Built as part of my preparation for a Software Engineering program.
-Focused on practicing:
-- Loops
-- Lists
+    py budge_manager.py
+
+## Concepts Practiced
+
+- Functions and parameters
+- Dictionaries
+- Loops and conditional statements
 - Exception handling
-- Aggregation with sum()
-- CLI interaction
+- File handling
+- Separation of responsibilities
+- DRY principle
+- Regression testing
+
+## Future Improvements
+
+- Object-oriented architecture
+- Persistent data storage
+- Automated unit testing
+- Graphical user interface
+
+## Author
+
+Anthony Vasquez
