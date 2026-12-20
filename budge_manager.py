@@ -1,52 +1,77 @@
-selection = input('enter your selection: 1. add income 2. add expense 3. view expenses 4. view income 5. view balance 6. save 7. exit: ')
+def display_menu():
+    selection = input('enter your selection: 1. add income 2. add expense 3. view expenses 4. view income 5. view balance 6. save 7. exit: ')
+    return selection
+
 expenses = {}
 income = {}
+selection = display_menu()
+
+def get_valid_amount(transaction_type):
+    while True:
+        try:
+            amount = float(input(f'Enter your {transaction_type}: $'))
+            if amount < 0:
+                print("Amount cannot be negative")
+            else:
+                return amount
+        except ValueError:
+            print("value must be a amount")
+
+def record_transaction(transaction, transaction_name, amount):
+    if transaction_name in transaction:
+       transaction[transaction_name] += amount
+
+    else:
+        transaction[transaction_name] = amount
+
+def display_transaction(transaction, transaction_type):
+    if not transaction:
+        print(f'There is no {transaction_type} recorded')
+
+    else:
+        print(f'Your {transaction_type} is:')
+
+        for name, amount in transaction.items():
+            print(f'{name}: ${amount:.2f}')
+
+        total = sum(transaction.values())
+        print(f'Your total {transaction_type} is ${total:,.2f}.')
+
 while selection != '7':
     if selection == '1':
-        try:
-            inc_name = input('enter the source of your income: ')
-            inc = float(input('enter your income: $'))
-            if inc < 0:
-                print('income cannot be negative')
-                continue
-            if inc_name in income:
-                income[inc_name] += inc
-            else:
-                income[inc_name] = inc
-        except ValueError:
-            print('invalid input, please enter a number')
+        inc_name = input("Enter the source of your income: ")
+        inc = get_valid_amount('income')
+
+        record_transaction(income, inc_name, inc)
+
+        print('Income recorded successfully')
+        print(f'Source: {inc_name}')
+        print(f'Amount added: ${inc:,.2f}')
+        print(f'Total income from {inc_name}: ${income[inc_name]:,.2f}')
+
+        
     elif selection == '2':
-        try:
-            exp_name = input('enter the name of your expense: ')
-            expense = float(input('enter your expense: $'))
-            if expense < 0:
-                print('expense cannot be negative')
-                continue
-            if exp_name in expenses:
-                expenses[exp_name] += expense
-            else:
-                expenses[exp_name] = expense
-        except ValueError:
-            print('invalid input, please enter a number')
+        exp_name = input('Enter the name of your expense: ')
+        expense = get_valid_amount('expense')
+
+        record_transaction(expenses, exp_name, expense)
+
+        print('Expense recorded successfully')
+        print(f'Source: {exp_name}')
+        print(f'Amount added: ${expense:,.2f}')
+        print(f'Total expense from {exp_name}: ${expenses[exp_name]:,.2f}')
+
+        
     elif selection == '3':
-        if not expenses:
-            print('you have no expenses')
-        else:
-            print('your expenses are: $')
-            for exp_name, expense in expenses.items():
-                print(f'{exp_name}: ${expense:.2f}')
-            print(f'your total expenses are: ${sum(expenses.values()):.2f}')
+        display_transaction(expenses, 'expenses')
+
     elif selection == '4':
-        if not income:
-            print('you have no income')
-        else:
-            print('your income is: $')
-            for inc_name, inc in income.items():
-                print(f'{inc_name}: ${inc:.2f}')
-            print(f'your total income is: ${sum(income.values()):.2f}')
+        display_transaction(income, 'income')
+
     elif selection == '5':
         balance = sum(income.values()) - sum(expenses.values())
         print(f'your balance is: ${balance:.2f}')
+
     elif selection == '6':
         with open('budget.txt', 'w') as file:
             file.write('INCOME\n')
@@ -57,6 +82,7 @@ while selection != '7':
             for name, amount in expenses.items():
                 file.write(f'{name},{amount}\n')
         print('saved!')
+
     else:
         print('invalid selection')
-    selection = input('enter your selection: 1. add income 2. add expense 3. view expenses 4. view income 5. view balance 6. save 7. exit: ')
+    selection = display_menu()
